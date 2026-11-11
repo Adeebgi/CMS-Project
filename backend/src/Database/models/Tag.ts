@@ -23,6 +23,12 @@ export class Tag extends Model<Tag> {
     allowNull: false
   })
   declare name: string;
+   @Column({
+    type: DataType.STRING,
+    allowNull: false,
+    unique: true
+  })
+  declare slug: string;
 
    @ForeignKey(() => User)
     @Column({

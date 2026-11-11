@@ -1,5 +1,5 @@
 import {Router, type Request,type Response } from 'express';
-import { getAllCategories } from '../services/category.service.js';
+import { deleteCategory, getAllCategories } from '../services/category.service.js';
 import { addCategory } from '../services/category.service.js';
 import { getCategoryBySlug } from '../services/category.service.js';
 import { generateSlug } from '../shared/general.util.js';
@@ -69,6 +69,23 @@ export const updateCategoryController = async (req: Request, res: Response) => {
         res.status(404).json({message: 'Category not found'})
     }
     //update category
-    let category = await updateCategory({ id, userId: id, name, description, slug });
+    let category = await updateCategory({ id, name, description, slug });
     res.json(category);
 }
+
+
+export const deleteCategoryController = async (req: Request, res: Response) => {
+    const { id } = req.body;
+
+    // Check if category exists
+    const category = await getCategoryById(Number(id));
+    if (!category) {
+        return res.status(404).json({ message: 'Category not found' });
+    }
+    
+
+    await deleteCategory(Number(id));
+    res.json({ message: 'Category deleted successfully' });
+
+    return deleteCategoryController;
+};

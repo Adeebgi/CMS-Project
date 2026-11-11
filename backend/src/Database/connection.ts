@@ -34,7 +34,7 @@ export const connection = new Sequelize({
   password: '',
   host: 'localhost',
   dialect: 'mysql', 
-  port: 3001, //  Ensures 3306 is injected here
+  port: 3002, //  Ensures 3306 is injected here
   logging: console.log,
   models: [User, Category, Post, Comment, Token, Tag, PostTags],
 });

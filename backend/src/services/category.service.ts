@@ -27,15 +27,13 @@ export async function getCategoryBySlug(slug: string) {
    
 }
 
-export async function updateCategory({ id, name, userId, description, slug }: { id: number, name: string, userId: number, description: string, slug: string }) {
+export async function updateCategory({ id, name, description, slug }: { id: number, name: string, description: string, slug: string }) {
     const category = await Category.findByPk(id);
     if (!category) throw new Error('Category not found');
 
     category.name = name;
-    category.userId = 1;
     category.slug = slug;
     category.description = description;
-    category.id = 202
 
     await category.save(); // Save the updated category to the database
 
@@ -46,5 +44,16 @@ export async function getCategoryById(id: number) {
     const category = await Category.findByPk(id);
     return category;
 }
+
+
+export async function deleteCategory(id: number) {
+    const category = await Category.findByPk(id);
+    if (!category) throw new Error('Category not found');
+
+    await category.destroy();
+    return category;
+
+   return deleteCategory;
+}   
 
 export default getCategoryBySlug;

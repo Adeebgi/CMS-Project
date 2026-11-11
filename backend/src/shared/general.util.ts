@@ -1,4 +1,4 @@
-export function generateSlug(text: string, unique: boolean = false){
+export function generateSlug(text: string, unique: boolean = true){
 
         let slug = text.toLowerCase().replace(' ', '-')
         // generate a unique slug

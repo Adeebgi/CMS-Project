@@ -13,11 +13,11 @@ import { Tag } from './Database/models/Tag.js';
 import { PostTags } from './Database/models/PostTags.js';
 import categoryRoutes from './routes/category.routes.js';
 import path from 'node:path';
+import tagRoutes from './routes/tag.routes.js';
 
 
 const app = express();
-const port = process.env.PORT || 3001; 
-
+const port = 5562;
 
 //this line of two code used when you creating your api. it is body parser, it parses incoming requests with JSON payloads
 app.use(express.json());
@@ -25,6 +25,8 @@ app.use(express.urlencoded({ extended: true }));
 
 
 app.use('/api/categories', categoryRoutes);
+app.use('/api/tags', tagRoutes);
+
 console.log("Registered routes verification:", categoryRoutes?.stack?.map((r: any) => r.route?.path));
 app.use(express.json());
 // creating our first endpoint
@@ -39,12 +41,13 @@ async function startServer() {
     console.log('Connection to MySQL has been established successfully.');
 
     // Sync models with TablePlus database (creates tables if missing)
-    await connection.sync({ alter: true }); 
+    await connection.sync(); 
     console.log('Database schema synchronized successfully!');
 
-    // Start the persistent network server loop
+    //Start the persistent network server loop
     const server =app.listen(port, () => {
         console.log(`Server is permanently listening on: http://localhost:${port}`);
+        console.log("---Starting Server FILE ---- ");
     });
 
     server.on('error', (err) => {
