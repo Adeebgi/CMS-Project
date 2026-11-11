@@ -26,14 +26,15 @@ const __dirname = dirname(__filename);
 //   models: [User, Category, Post, Comment, Token, Tag, PostTags], // Explicitly list models for better type safety
 // });
 
+// 1. Force the database port to explicitly evaluate DB_PORT (3306), NOT PORT (3000)
+ 
 export const connection = new Sequelize({
-  database: process.env.DB_NAME || '',
-  username: process.env.DB_USER || '',
-  password: process.env.DB_PASSWORD || '',
-  host: process.env.DB_HOST || 'localhost',
-  dialect: 'mysql' as const,
-  port: Number(process.env.DB_PORT || 3306), // Ensures it evaluates strictly to a number
+  database: 'blog',
+  username: 'root',
+  password: '',
+  host: 'localhost',
+  dialect: 'mysql', 
+  port: 3001, //  Ensures 3306 is injected here
   logging: console.log,
-
-    models: [User, Category, Post, Comment, Token, Tag, PostTags], // Explicitly list models for better type safety
+  models: [User, Category, Post, Comment, Token, Tag, PostTags],
 });

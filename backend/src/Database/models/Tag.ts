@@ -3,7 +3,8 @@ import { BelongsToMany } from 'sequelize-typescript';
 import { Post } from './Post.js'; 
 import { Comment } from './Comment.js';
 import { PostTags } from './PostTags.js';
-
+import { User } from './User.js';
+import { ForeignKey, BelongsTo } from 'sequelize-typescript';
 
 @Table({
   tableName: 'Tag',
@@ -23,7 +24,18 @@ export class Tag extends Model<Tag> {
   })
   declare name: string;
 
+   @ForeignKey(() => User)
+    @Column({
+      type: DataType.INTEGER,
+      allowNull: false
+    })
+    declare userId: number;
 
   @BelongsToMany(() => Post, () => PostTags)
   declare posts: Post[];    
+
+    
+  @BelongsTo(() => User)
+    declare user: User;
+ 
 }

@@ -1,4 +1,5 @@
-import { Table, Column, Model, DataType } from 'sequelize-typescript';
+import { Table, Column, Model, DataType, ForeignKey, BelongsTo, BelongsToMany } from 'sequelize-typescript';
+import { User } from './User.js';
 
 @Table({
   tableName: 'Categories',
@@ -29,5 +30,15 @@ export class Category extends Model <Category> {
     unique: true
   })
   declare slug: string;
+
+  @ForeignKey(() => User)
+  @Column({
+    type: DataType.INTEGER,
+    allowNull: false
+  })
+  declare userId: number;
+  
+  @BelongsTo(() => User)
+  declare user: User;
 
 }

@@ -9,3 +9,42 @@ export async function getAllCategories() {
 
     return categories;
 }
+
+export async function addCategory({ name, userId, description, slug }: { name: string, userId: number, description: string, slug: string }) {
+    const category = new Category();
+    category.name = name;
+    category.userId = userId;
+    category.slug = slug;
+    category.description = description;
+
+    await category.save(); // Save the new category to the database
+
+    return category;
+}
+export async function getCategoryBySlug(slug: string) {
+    const category = await Category.findOne({ where: { slug } });
+    return category;
+   
+}
+
+export async function updateCategory({ id, name, userId, description, slug }: { id: number, name: string, userId: number, description: string, slug: string }) {
+    const category = await Category.findByPk(id);
+    if (!category) throw new Error('Category not found');
+
+    category.name = name;
+    category.userId = 1;
+    category.slug = slug;
+    category.description = description;
+    category.id = 202
+
+    await category.save(); // Save the updated category to the database
+
+    return category;
+}
+
+export async function getCategoryById(id: number) {
+    const category = await Category.findByPk(id);
+    return category;
+}
+
+export default getCategoryBySlug;

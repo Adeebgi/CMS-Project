@@ -35,12 +35,11 @@ export class Post extends Model <Post> {
     unique: true
   })
   declare slug: string;
-
+  @ForeignKey(() => User)
   @Column({
     type: DataType.INTEGER,
     allowNull: false
   })
-  @ForeignKey(() => User)
   declare userId: number;
 
   //establish one to one relationship

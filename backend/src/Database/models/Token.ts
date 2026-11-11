@@ -17,6 +17,14 @@ export class Token extends Model<Token> {
   })
   declare id: number;
 
+
+   @Column({
+   type: DataType.ENUM('activation', 'reset'),
+   allowNull: false
+ })
+ declare type: 'activation' | 'reset';
+
+
   @ForeignKey(() => User)
   @Column({
     type: DataType.INTEGER,
@@ -24,11 +32,6 @@ export class Token extends Model<Token> {
   })
   declare userId: number;
 
- @Column({
-   type: DataType.ENUM('activation', 'reset'),
-   allowNull: false
- })
- declare type: 'activation' | 'reset';
 
   @BelongsTo(() => User)
   declare user: User;

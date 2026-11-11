@@ -2,6 +2,8 @@ import { Table, Column, Model, DataType, HasMany } from 'sequelize-typescript';
 import { Post } from './Post.js'; 
 import { Comment } from './Comment.js';
 import { Token} from './Token.js';
+import { Category } from './Category.js';
+import { Tag } from './Tag.js';
 
 
 @Table({
@@ -48,4 +50,10 @@ export class User extends Model <User> {
 
   @HasMany(() => Token)
   declare tokens: Token[];
+
+  @HasMany(() => Category)
+  declare categories: Category[];
+
+  @HasMany(() => Tag)
+  declare tags: Tag[];
 }

@@ -1,19 +1,22 @@
 import dotenv from 'dotenv';
-dotenv.config();
+dotenv.config(
+  { path: './src/.env' }
+);
 import express from 'express';
 import { connection } from './Database/index.js';
 import { User } from './Database/models/User.js';
 import { Category } from './Database/models/Category.js';
 import { Post } from './Database/models/Post.js';
-import { Comment} from 'sequelize-typescript';  
+import { Comment } from './Database/models/Comment.js';
 import { Token } from './Database/models/Token.js';
 import { Tag } from './Database/models/Tag.js';
 import { PostTags } from './Database/models/PostTags.js';
 import categoryRoutes from './routes/category.routes.js';
+import path from 'node:path';
 
 
 const app = express();
-const port = process.env.PORT || 3000; 
+const port = process.env.PORT || 3001; 
 
 
 //this line of two code used when you creating your api. it is body parser, it parses incoming requests with JSON payloads
@@ -21,12 +24,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-// creating our first endpoint
 app.use('/api/categories', categoryRoutes);
+console.log("Registered routes verification:", categoryRoutes?.stack?.map((r: any) => r.route?.path));
+app.use(express.json());
+// creating our first endpoint
+
 // to start a server
-app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
-});
 
 // Sync database first, then activate the server listener loop
 async function startServer() {
@@ -40,9 +43,14 @@ async function startServer() {
     console.log('Database schema synchronized successfully!');
 
     // Start the persistent network server loop
-    app.listen(port, () => {
+    const server =app.listen(port, () => {
         console.log(`Server is permanently listening on: http://localhost:${port}`);
     });
+
+    server.on('error', (err) => {
+      console.error('Server error:', err);
+    });
+
   } catch (error) {
     console.error('Database connection or syncing failed:', error);
     // process.exit(1); // Force an error exit if the database configuration breaks
