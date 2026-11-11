@@ -3,7 +3,7 @@
 # To configure this workflow:
 # 1. Set up the following secrets in your repository:
 #   - AZURE_FUNCTIONAPP_PUBLISH_PROFILE
-# 2. Change env variables for your configuration.
+# 2. Change environment variables for your configuration.
 
 name: Deploy Node.js project to Azure Function App
 
@@ -54,5 +54,5 @@ jobs:
       id: fa
       with:
         app-name: ${{ env.sayedlearningcenter}}
-        package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
+        package: ${{ env.backend }}
         publish-profile: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
