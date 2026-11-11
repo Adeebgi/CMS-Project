@@ -42,12 +42,6 @@ jobs:
         npm run test --if-present
         popd
 
-    - name: 'Log in to Azure'
-      uses: azure/login@v3
-      with:
-        # Pass your publish profile directly via creds wrapper for legacy app sync
-        creds: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
-
     - name: 'Run Azure Functions Action'
 # This task executes deployment packaging logic for your target function app resource.
       uses: Azure/functions-action@v1
