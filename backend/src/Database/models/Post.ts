@@ -35,6 +35,7 @@ export class Post extends Model <Post> {
     unique: true
   })
   declare slug: string;
+  
   @ForeignKey(() => User)
   @Column({
     type: DataType.INTEGER,
