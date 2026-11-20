@@ -1,7 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { features } from 'node:process';
+import { PostList } from './posts-list/post-list';
+import { PostDetail } from './post-detail/post-detail';
 
-const routes: Routes = [];
+const routes: Routes = [
+  {path: '', component: PostList},
+  {path: 'post/:id', component:PostDetail}
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
