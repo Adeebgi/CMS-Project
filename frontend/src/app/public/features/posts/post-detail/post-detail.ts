@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PostService } from '../../../../core/services/post.service';
 import { IPost } from '../../../../core/interfaces/models/post.model.interface';
+import moment from 'moment';
 
 @Component({
   selector: 'app-post-detail',
@@ -12,6 +13,8 @@ import { IPost } from '../../../../core/interfaces/models/post.model.interface';
   styleUrl: './post-detail.scss',
 })
 export class PostDetail {
+
+  moment: any = moment
 
   route = inject (ActivatedRoute);
   postService = inject(PostService)
