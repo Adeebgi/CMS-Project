@@ -1,52 +1,65 @@
-# This workflow will build a Node.js project and deploy it to an Azure Functions App on Linux.
-#
-# To configure this workflow:
-# 1. Set up the following secrets in your repository:
-#   - AZURE_FUNCTIONAPP_PUBLISH_PROFILE
-# 2. Change environment variables for your configuration.
+# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure: https://github.com/Azure/actions
 
-name: Deploy Node.js project to Azure Function App
+name: Build and deploy Node.js app to Azure Web App - sayedlearningcenter
 
 on:
   push:
-    branches: ["main"]
-
-env:
-  AZURE_FUNCTIONAPP_NAME: 'sayedlearningcenter'   # set this to your function app name on Azure
-  AZURE_FUNCTIONAPP_PACKAGE_PATH: 'backend'       # set this to the path to your function app project, defaults to the repository root
-  NODE_VERSION: '20.x'                      # set this to the node version to use
-  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true 
+    branches:
+      - 'main'
+  workflow_dispatch:
 
 jobs:
-  build-and-deploy:
-    # Fix: Pin to standard stable Ubuntu 24.04 runner to bypass environment discrepancies
-    runs-on: ubuntu-24.04
-    environment: dev
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read #This is required for actions/checkout
+
     steps:
-    - name: 'Checkout GitHub Action'
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Setup Node ${{ env.NODE_VERSION }} Environment
-      # Upgraded to v4 to prevent Node.js execution deprecation alerts
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ env.NODE_VERSION }}
+      - name: Set up Node.js version
+        uses: actions/setup-node@v3
+        with:
+          node-version: '26.x'
 
-    - name: 'Resolve Project Dependencies Using Npm'
-      # Configured to standard bash shell for Linux runtime processing
-      shell: bash
-      run: |
-        pushd './${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}'
-        npm install
-        npm run build --if-present
-        npm run test --if-present
-        popd
+      - name: npm install, build, and test
+        run: |
+          npm install
+          npm run build --if-present
+          npm run test --if-present
 
-    - name: 'Run Azure Functions Action'
-# This task executes deployment packaging logic for your target function app resource.
-      uses: Azure/functions-action@v1
-      id: fa
-      with:
-        app-name: ${{ env.AZURE_FUNCTIONAPP_NAME}}
-        package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH}}
-        publish-profile: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE }}
+      - name: Upload artifact for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: node-app
+          path: .
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      id-token: write #This is required for requesting the JWT
+      contents: read #This is required for actions/checkout
+
+    steps:
+      - name: Download artifact from build job
+        uses: actions/download-artifact@v4
+        with:
+          name: node-app
+      
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_1AE9AEBDD7F74878A03EFDE1F17EC4CD }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_3F4CD878CBD1431892BF2928DDE51FF7 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_08F898F1D6114FA096F8EB2BF72ABC31 }}
+
+      - name: 'Deploy to Azure Web App'
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'sayedlearningcenter'
+          slot-name: 'Production'
+          package: .
+          
