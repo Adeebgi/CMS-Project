@@ -1,18 +1,29 @@
-import {Router, type Request,type Response } from 'express';
-import { deleteCategory, getAllCategories } from '../services/category.service.js';
-import { addCategory } from '../services/category.service.js';
-import { getCategoryBySlug } from '../services/category.service.js';
-import { generateSlug } from '../shared/general.util.js';
-import {z} from 'zod';  
-import { getCategoryById } from '../services/category.service.js';
-import { updateCategory } from '../services/category.service.js';
+import { type Request, type Response } from "express";
+import { addCategory, deleteCategory, getAllCategories, getCategoryById, getCategoryBySlug, updateCategory } from "../services/category.service.js";
+import { generateSlug } from "../shared/general.util.js";
+import { z } from "zod";
 
 
-export const getCategories = async (req: Request, res: Response) => {
+
+export const getCategories = async (req: Request, res: Response) =>{
 
     const categories = await getAllCategories();
-    res.json(categories);
+    console.log('categories', JSON.stringify(categories))
+    res.json(categories)
 }
+
+export const getCategoryBySlugController = async (req: Request, res: Response) =>{
+    const slug = req.params.slug;
+    const category = await getCategoryBySlug(typeof slug);
+
+    if(!category){
+        return res.status(404).json({message: 'Category not found'})
+    }
+
+    res.json(category)
+    
+}
+
 
 export const addCategoryController = async (req: Request, res: Response) =>{
     const schema = z.object({
@@ -24,7 +35,7 @@ export const addCategoryController = async (req: Request, res: Response) =>{
         return res.status(400).json({message: 'Invalid data', errors: schemaValidator.error})
     }
 
-    const {name , description} = req.body;
+    const {name} = req.body;
     const userId = 1;
     let slug = generateSlug(name);
 
@@ -33,59 +44,70 @@ export const addCategoryController = async (req: Request, res: Response) =>{
     if(categoryBySlug){
         slug = generateSlug(name, true);
     }
-   
-    const category = await addCategory({name, userId, description, slug});
+
+    const category = await addCategory(name, slug,userId,);
+
     res.json(category)
 }
 
 
+export const updateCategoryController = async (req: Request, res: Response) =>{
 
-
-export const updateCategoryController = async (req: Request, res: Response) => {
     const schema = z.object({
         name: z.string(),
-        description: z.string()
+        id: z.number()
     });
 
     const schemaValidator = schema.safeParse(req.body);
-    if (!schemaValidator.success) {
-        return res.status(400).json({ message: 'Invalid data', errors: schemaValidator.error });
+    if(!schemaValidator.success){
+        return res.status(400).json({message: 'Invalid data', errors: schemaValidator.error})
     }
 
-    const { name, id, description } = req.body;
+    let {name, id} = req.body;
 
     let slug = generateSlug(name);
 
     const categoryBySlug = await getCategoryBySlug(slug);
 
-    if (categoryBySlug) {
-        res.status(400).json({message: 'Category already exists', errors: []});
+    if(categoryBySlug){
+        res.status(400).json({message: 'Category already exists'})
     }
 
-     // check if category exist by the given id
+    // check if category exist by the given id
     let dbCategory = await getCategoryById(id);
 
     if(!dbCategory){
         res.status(404).json({message: 'Category not found'})
     }
-    //update category
-    let category = await updateCategory({ id, name, description, slug });
-    res.json(category);
+
+    // update the category
+    let updatedCategory = await updateCategory(name, slug, id);
+
+
+    res.json(updatedCategory);
+
 }
 
 
-export const deleteCategoryController = async (req: Request, res: Response) => {
-    const { id } = req.body;
+export const  deleteCategoryController = async (req: Request, res: Response) =>{
 
-    // Check if category exists
-    const category = await getCategoryById(Number(id));
-    if (!category) {
-        return res.status(404).json({ message: 'Category not found' });
+    const schema = z.object({
+        id: z.number()
+    });
+
+    const schemaValidator = schema.safeParse(req.body);
+    if(!schemaValidator.success){
+        return res.status(400).json({message: 'Invalid data', errors: schemaValidator.error})
     }
-    
 
-    await deleteCategory(Number(id));
-    res.json({ message: 'Category deleted successfully' });
+    const {id} = req.body;
 
-    return deleteCategoryController;
-};
+    const category = await getCategoryById(id);
+    if(!category){
+        res.status(404).json({message: 'Category not found'})
+    }
+
+    await deleteCategory(id);
+
+    res.json(category)
+}

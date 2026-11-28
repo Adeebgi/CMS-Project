@@ -3,13 +3,13 @@ import { Sequelize } from 'sequelize-typescript';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
-import { User } from './models/User.js';
-import { Category } from './models/Category.js';
-import { Post } from './models/Post.js';
-import { Comment } from './models/Comment.js';
-import { Token } from './models/Token.js';
-import { Tag } from './models/Tag.js';
-import { PostTags } from './models/PostTags.js';
+import { User } from '../models/User.js';
+import { Category } from '../models/Category.js';
+import { Post } from '../models/Post.js';
+import { Comment } from '../models/Comment.js';
+import { Token } from '../models/Token.js';
+import { Tag } from '../models/Tag.js';
+import { PostTags } from '../models/PostTags.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -38,3 +38,4 @@ export const connection = new Sequelize({
   logging: console.log,
   models: [User, Category, Post, Comment, Token, Tag, PostTags],
 });
+

@@ -1,59 +1,63 @@
-import { Category } from '../Database/models/Category.js';
+import { Category } from "../models/Category.js";
 
 
-//all the services and business logic should stay on the services
-
-export async function getAllCategories() {
-
-        const categories = await Category.findAll(); // select * from catagory - execute select query
+export async function getAllCategories(){
+    
+    const categories = await Category.findAll(); // select * from categories
 
     return categories;
+
 }
 
-export async function addCategory({ name, userId, description, slug }: { name: string, userId: number, description: string, slug: string }) {
+export async function addCategory(name: string, slug: string,  userId: number){
     const category = new Category();
     category.name = name;
     category.userId = userId;
     category.slug = slug;
-    category.description = description;
 
-    await category.save(); // Save the new category to the database
+    await category.save();
 
     return category;
 }
-export async function getCategoryBySlug(slug: string) {
-    const category = await Category.findOne({ where: { slug } });
+
+export async function getCategoryBySlug(slug: string){
+    const category = await Category.findOne({
+        where: {
+            slug
+        }
+    });
+
+
     return category;
-   
 }
 
-export async function updateCategory({ id, name, description, slug }: { id: number, name: string, description: string, slug: string }) {
+
+export async function updateCategory(name: string, slug: string, id: number){
     const category = await Category.findByPk(id);
-    if (!category) throw new Error('Category not found');
+    if(!category){
+        throw new Error('Category not found'); 
+    }
 
-    category.name = name;
-    category.slug = slug;
-    category.description = description;
-
-    await category.save(); // Save the updated category to the database
+    if(name) category.name = name;
+    if(slug) category.slug = slug;
+    await category.save();
 
     return category;
 }
 
-export async function getCategoryById(id: number) {
+export async function getCategoryById(id: number){
     const category = await Category.findByPk(id);
     return category;
 }
 
 
-export async function deleteCategory(id: number) {
+export async function deleteCategory(id: number){
     const category = await Category.findByPk(id);
-    if (!category) throw new Error('Category not found');
+
+    if(!category){
+        throw new Error('Category not found');
+    }
 
     await category.destroy();
     return category;
-
-   return deleteCategory;
-}   
-
-export default getCategoryBySlug;
+}

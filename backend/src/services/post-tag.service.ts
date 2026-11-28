@@ -1,4 +1,5 @@
- import { PostTags } from "../Database/models/PostTags.js"; 
+ import { PostTags } from "../models/PostTags.js"; 
+ import { Tag } from "../models/Tag.js";
 
 
 export const addPostTags = async (postId: number, tagIds: number[])=>{
@@ -7,4 +8,14 @@ export const addPostTags = async (postId: number, tagIds: number[])=>{
         tagId
     }))
     return await PostTags.bulkCreate(data);
+}
+
+export const getPostTags = async (postId: number)=>{
+
+    return await PostTags.findAll({
+        include:[Tag],
+        where:{
+            postId
+        }
+    });
 }

@@ -10,6 +10,7 @@ import { col } from 'sequelize';
   timestamps: true
 })
 export class Token extends Model<Token> {
+
   @Column({
     type: DataType.INTEGER,
     primaryKey: true,
@@ -17,12 +18,18 @@ export class Token extends Model<Token> {
   })
   declare id: number;
 
-
    @Column({
-   type: DataType.ENUM('activation', 'reset'),
-   allowNull: false
- })
- declare type: 'activation' | 'reset';
+     type: DataType.STRING,
+        allowNull: false
+    })
+   declare token: string;
+
+
+    @Column({
+        type: DataType.ENUM('activation', 'reset', 'access', 'refresh'),
+        allowNull: false
+    })
+    declare type: 'activation' | 'reset' | 'access' | 'refresh';
 
 
   @ForeignKey(() => User)

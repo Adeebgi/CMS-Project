@@ -1,31 +1,43 @@
 import dotenv from 'dotenv';
 dotenv.config(
-  { path: './src/.env' }
+  { path: './.env' }
 );
+console.log('JWT_SECRET:', process.env.JWT_SECRET);
 import express from 'express';
+import authRoutes from './routes/auth.routes.js'
 import { connection } from './Database/index.js';
-import { User } from './Database/models/User.js';
-import { Category } from './Database/models/Category.js';
-import { Post } from './Database/models/Post.js';
-import { Comment } from './Database/models/Comment.js';
-import { Token } from './Database/models/Token.js';
-import { Tag } from './Database/models/Tag.js';
-import { PostTags } from './Database/models/PostTags.js';
+import { User } from './models/User.js';
+import { Category } from './models/Category.js';
+import { Post } from './models/Post.js';
+import { Comment } from './models/Comment.js';
+import { Token } from './models/Token.js';
+import { Tag } from './models/Tag.js';
+import { PostTags } from './models/PostTags.js';
 import categoryRoutes from './routes/category.routes.js';
 import path from 'node:path';
 import tagRoutes from './routes/tag.routes.js';
+import cors from 'cors'
+import postRoutes from './routes/post.routes.js'
+import commentRoutes from './routes/comment.router.js'
+
+
 
 
 const app = express();
 const port = 5562;
 
 //this line of two code used when you creating your api. it is body parser, it parses incoming requests with JSON payloads
+app.use(cors())
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
+
 app.use('/api/categories', categoryRoutes);
 app.use('/api/tags', tagRoutes);
+app.use('/api/post', postRoutes);
+app.use('/api/comments', commentRoutes);
+app.use('/api/auth', authRoutes);
 
 console.log("Registered routes verification:", categoryRoutes?.stack?.map((r: any) => r.route?.path));
 app.use(express.json());
@@ -41,7 +53,9 @@ async function startServer() {
     console.log('Connection to MySQL has been established successfully.');
 
     // Sync models with TablePlus database (creates tables if missing)
-    await connection.sync(); 
+    await connection.sync(
+    
+    ); 
     console.log('Database schema synchronized successfully!');
 
     //Start the persistent network server loop

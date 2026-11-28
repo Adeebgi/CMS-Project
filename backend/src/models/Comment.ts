@@ -1,4 +1,4 @@
-import { Table, Column, Model, DataType, ForeignKey, BelongsTo, HasMany } from 'sequelize-typescript';
+import { Table, Column, Model, DataType, ForeignKey, BelongsTo, HasMany,  }from 'sequelize-typescript';
 import { User } from './User.js';
 import { Post } from './Post.js';
 @Table({

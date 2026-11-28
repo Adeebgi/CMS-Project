@@ -1,9 +1,32 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PostService } from '../../../../core/services/post.service';
+import { IPost } from '../../../../core/interfaces/models/post.model.interface';
 
 @Component({
   selector: 'app-post-detail',
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './post-detail.html',
   styleUrl: './post-detail.scss',
 })
-export class PostDetail {}
+export class PostDetail {
+
+  route = inject (ActivatedRoute);
+  postService = inject(PostService)
+
+  post? : IPost
+
+  constructor(){
+    this.route.params.subscribe((params)=>{
+
+      this.postService.getPostBySlug(params['slug']).subscribe((data)=> {
+
+        this.post = data;
+      })
+
+    })
+  }
+}
+

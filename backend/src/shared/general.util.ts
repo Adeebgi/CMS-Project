@@ -1,6 +1,6 @@
 export function generateSlug(text: string, unique: boolean = true){
 
-        let slug = text.toLowerCase().replace(' ', '-')
+        let slug = text.toLowerCase().replace(/ /g, '-')
         // generate a unique slug
         // generate unique unique number to append with that slug
         if(unique){

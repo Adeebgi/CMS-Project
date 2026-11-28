@@ -1,19 +1,48 @@
-import { Post } from "../Database/models/Post.js";
-import { Category } from "../Database/models/Category.js";
-import { Tag } from "../Database/models/Tag.js";
-import { User } from "../Database/models/User.js";
-import { PostTags } from "../Database/models/PostTags.js";
+import { Category } from "../models/Category.js";
+import { Post } from "../models/Post.js";
+import { PostTags } from "../models/PostTags.js";
+import { Tag } from "../models/Tag.js";
+import { User } from "../models/User.js";
 
 
-export const getAllPosts = ()=>{
+export const getAllPosts = (filters: {
+    categoryId?: number,
+    tagId?: number,
+    userId?: number
+})=>{
+    let where: any = {};
+
+    if(filters.categoryId)
+        where.categoryId = filters.categoryId;
+
+    if(filters.userId)
+        where.userId = filters.userId;
+
+    
+
+
     return Post.findAll({
-        include:[Category, User, Tag]
+        where,
+        include:[
+
+            Category, {
+            model: User,
+            attributes: {
+                exclude: ['password']
+            }
+        }, 
+       {
+    model: Tag,
+    ...(filters.tagId ? { where: { id: filters.tagId } } : {})
+}
+    ]
     });
 }
 
 
 export const getPostBySlug = (slug: string)=>{
     return Post.findOne({
+        include:[Category],
         where: {
             slug
         }
@@ -21,11 +50,11 @@ export const getPostBySlug = (slug: string)=>{
 }
 
 
-export const addPost = async (title: string, content: string, id: number, userId: number, slug: string)=>{
+export const addPost = async (title: string, content: string, categoryId: number, userId: number, slug: string)=>{
     const post = new Post();
     post.title = title;
     post.content = content;
-    post.id = id;
+    post.categoryId = categoryId;
     post.userId = userId;
     post.slug = slug;
 
@@ -36,7 +65,7 @@ export const getPostById = (id: number)=>{
     return Post.findByPk(id);
 }
 
-export const updatePost = async (id: number, title: string, content: string, categoryId: number, slug?: string)=>{
+export const updatePost = async (id: number, title?: string, content?: string, categoryId?: number, slug?: string)=>{
     const post = await getPostById(id);
 
     if(!post)
@@ -48,8 +77,8 @@ export const updatePost = async (id: number, title: string, content: string, cat
     if(content)
         post.content = content;
 
-    if(id)
-        post.id = id;
+    if(categoryId)
+        post.categoryId = categoryId;
 
     if(slug)
         post.slug = slug;

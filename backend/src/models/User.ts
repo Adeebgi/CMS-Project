@@ -31,8 +31,16 @@ export class User extends Model <User> {
     type: DataType.STRING,
     allowNull: false,
     unique: true
+    
   })
   declare email: string;
+
+  //status 
+  @Column({
+    allowNull: false,
+    type: DataType.ENUM('active', 'pending')
+  })
+declare status: string;
 
   // password Column:
   @Column({
