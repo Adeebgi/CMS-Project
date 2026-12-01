@@ -1,9 +1,11 @@
-
 {
   "name": "cms-project",
   "version": "1.0.0",
   "scripts": {
     "build": "npm --prefix frontend install && npm --prefix frontend run build",
     "start": "node frontend/dist/frontend/server/server.mjs"
+  },
+  "dependencies": {
+    "serve": "^14.2.8"
   }
 }
