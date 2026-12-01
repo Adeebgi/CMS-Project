@@ -1,21 +1,9 @@
+
 {
   "name": "cms-project",
   "version": "1.0.0",
   "scripts": {
     "build": "npm --prefix frontend install && npm --prefix frontend run build",
     "start": "node frontend/dist/frontend/server/server.mjs"
-  },
-  "main": "index.js",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Adeebgi/CMS-Project.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Adeebgi/CMS-Project/issues"
-  },
-  "homepage": "https://github.com/Adeebgi/CMS-Project#readme",
-  "description": ""
+  }
 }
