@@ -24,7 +24,7 @@ import commentRoutes from './routes/comment.router.js'
 
 
 const app = express();
-const port = 5562;
+const port = Number(process.env.PORT) || 5562;
 
 //this line of two code used when you creating your api. it is body parser, it parses incoming requests with JSON payloads
 app.use(cors())

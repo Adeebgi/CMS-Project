@@ -1,3 +1,3 @@
 export const environment = {
-    BACKEND_API_URL: 'http://localhost:5562'
+    BACKEND_API_URL: 'https://sayedlearningcenter-api.azurewebsites.net'
 };

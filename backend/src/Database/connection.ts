@@ -28,14 +28,23 @@ const __dirname = dirname(__filename);
 
 // 1. Force the database port to explicitly evaluate DB_PORT (3306), NOT PORT (3000)
  
-export const connection = new Sequelize({
-  database: 'blog',
-  username: 'root',
-  password: '',
-  host: 'localhost',
-  dialect: 'mysql', 
-  port: 3002, //  Ensures 3306 is injected here
-  logging: console.log,
-  models: [User, Category, Post, Comment, Token, Tag, PostTags],
-});
+const isProduction = Boolean(process.env.DB_HOST);
 
+export const connection = new Sequelize({
+  database: process.env.DB_NAME || 'blog',
+  username: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD ?? '',
+  host: process.env.DB_HOST || 'localhost',
+  dialect: 'mysql',
+  port: Number(process.env.DB_PORT) || 3002,
+  logging: isProduction ? false : console.log,
+  models: [User, Category, Post, Comment, Token, Tag, PostTags],
+  ...(isProduction && {
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false,
+      },
+    },
+  }),
+});
