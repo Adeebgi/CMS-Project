@@ -1,6 +1,7 @@
 import { BelongsTo, Column, ForeignKey, HasMany, Model, Table, DataType } from "sequelize-typescript";
 import { User } from "./User.js";
 import { Post } from "./Post.js";
+import type { NonAttribute } from 'sequelize';
 
 
 @Table
@@ -28,9 +29,9 @@ export class Category extends Model<Category>{
     })
    declare userId: number;
 
-    @BelongsTo(()=>User)
-    declare user: User;
+    @BelongsTo(() => User)
+    declare user?: NonAttribute<User>;
 
-    @HasMany(()=>Post)
-   declare posts?: Post[];
+    @HasMany(() => Post)
+   declare posts?: NonAttribute<Post[]>;
 }

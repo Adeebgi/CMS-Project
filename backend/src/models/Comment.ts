@@ -1,6 +1,8 @@
 import { Table, Column, Model, DataType, ForeignKey, BelongsTo, HasMany,  }from 'sequelize-typescript';
 import { User } from './User.js';
 import { Post } from './Post.js';
+import type { NonAttribute } from 'sequelize';
+
 @Table({
   tableName: 'Comment',
   timestamps: true
@@ -34,8 +36,8 @@ export class Comment extends Model<Comment> {
   declare postId: number;
 
   @BelongsTo(() => User)
-  declare user: User;
+  declare user?: NonAttribute<User>;
 
   @BelongsTo(() => Post)
-  declare post: Post;
+  declare post?: NonAttribute<Post>;
 }

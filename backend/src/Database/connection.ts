@@ -33,10 +33,10 @@ const isProduction = Boolean(process.env.DB_HOST);
 export const connection = new Sequelize({
   database: process.env.DB_NAME || 'blog',
   username: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD ?? '',
-  host: process.env.DB_HOST || 'localhost',
+  password: process.env.DB_PASSWORD || '',
+  host: process.env.DB_HOST || '127.0.0.1',
   dialect: 'mysql',
-  port: Number(process.env.DB_PORT) || 3002,
+  port: Number(process.env.DB_PORT) || 3306,
   logging: isProduction ? false : console.log,
   models: [User, Category, Post, Comment, Token, Tag, PostTags],
   ...(isProduction && {

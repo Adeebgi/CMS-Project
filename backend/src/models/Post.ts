@@ -4,6 +4,7 @@ import { Comment } from "./Comment.js";
 import { Tag } from "./Tag.js";
 import { PostTags } from "./PostTags.js";
 import { Category } from "./Category.js";
+import type { NonAttribute } from 'sequelize';
 
 
 @Table
@@ -46,15 +47,15 @@ export class Post extends Model<Post>{
     })
     declare categoryId: number;
 
-    @BelongsTo(()=>User)
-    declare user: User;
+     @BelongsTo(() => User)
+  declare user?: NonAttribute<User>;
 
-    @BelongsTo(()=>Category)
-    declare category: Category;
+  @BelongsTo(() => Category)
+  declare category?: NonAttribute<Category>;
 
-    @HasMany(()=>Comment)
-   declare comments?: Comment[];
+  @HasMany(() => Comment)
+  declare comments?: NonAttribute<Comment[]>;
 
-    @BelongsToMany(()=>Tag, ()=>PostTags)
-    declare tags?: Tag[]; 
+  @BelongsToMany(() => Tag, () => PostTags)
+  declare tags?: NonAttribute<Tag[]>;
 }

@@ -4,7 +4,7 @@ import { Comment } from './Comment.js';
 import { Token} from './Token.js';
 import { Category } from './Category.js';
 import { Tag } from './Tag.js';
-
+import type { NonAttribute } from 'sequelize';
 
 @Table({
   tableName: 'Users',
@@ -50,18 +50,18 @@ declare status: string;
   declare password: string;
 
   // Establish one-to-many relationship
-  @HasMany(() => Post)
-  declare posts: Post[];
+   @HasMany(() => Post)
+  declare posts?: NonAttribute<Post[]>;
 
   @HasMany(() => Comment)
-  declare comments: Comment[];
+  declare comments?: NonAttribute<Comment[]>;
 
   @HasMany(() => Token)
-  declare tokens: Token[];
+  declare tokens?: NonAttribute<Token[]>;
 
   @HasMany(() => Category)
-  declare categories: Category[];
+  declare categories?: NonAttribute<Category[]>;
 
   @HasMany(() => Tag)
-  declare tags: Tag[];
+  declare tags?: NonAttribute<Tag[]>;
 }

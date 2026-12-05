@@ -4,6 +4,7 @@ import { Comment } from './Comment.js';
 import { ForeignKey, BelongsToMany, BelongsTo } from 'sequelize-typescript';
 import { User } from './User.js';
 import { col } from 'sequelize';
+import type { NonAttribute } from 'sequelize';
 
 @Table({
   tableName: 'Token',
@@ -40,6 +41,6 @@ export class Token extends Model<Token> {
   declare userId: number;
 
 
-  @BelongsTo(() => User)
-  declare user: User;
+ @BelongsTo(() => User)
+declare user?: NonAttribute<User>;
 }

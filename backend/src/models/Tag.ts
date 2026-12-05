@@ -5,6 +5,7 @@ import { Comment } from './Comment.js';
 import { PostTags } from './PostTags.js';
 import { User } from './User.js';
 import { ForeignKey, BelongsTo } from 'sequelize-typescript';
+import type { NonAttribute } from 'sequelize';
 
 @Table({
   tableName: 'Tag',
@@ -37,11 +38,10 @@ export class Tag extends Model<Tag> {
     })
     declare userId: number;
 
-  @BelongsToMany(() => Post, () => PostTags)
-  declare posts: Post[];    
 
-    
+      @BelongsToMany(() => Post, () => PostTags)
+  declare posts?: NonAttribute<Post[]>;
+
   @BelongsTo(() => User)
-    declare user: User;
- 
+  declare user?: NonAttribute<User>;
 }
